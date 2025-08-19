@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: employee-api
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: DATABASE_URL
+        fromDatabase:
+          name: employee-api-db
+          property: connectionString
+
+databases:
+  - name: employee-api-db
+    databaseName: employee_db
+    user: employee_user
